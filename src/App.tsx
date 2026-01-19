@@ -21,7 +21,7 @@ function App() {
 
   return (
     <div className="p-4 text-center">
-      <h1 className="text-3xl font-bold mb-4">Meal Planner</h1>
+      <h1 className="text-3xl font-bold mb-4">Plateful</h1>
 
       {error && <p className="text-red-500 mb-4">{error}</p>}
 
