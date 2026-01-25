@@ -61,8 +61,18 @@ function App() {
       ) : (
         <ul className="space-y-2">
           {recipes.map(meal => (
-            <li key={meal.idMeal} className="border p-2 rounded shadow">
-              {meal.strMeal}
+            <li
+              key={meal.idMeal}
+              className="border rounded shadow overflow-hidden"
+            >
+              <img
+                src={meal.strMealThumb}
+                alt={meal.strMeal}
+                className="w-full h-48 object-cover"
+              />
+              <div className="p-3">
+                <h2 className="font-semibold">{meal.strMeal}</h2>
+              </div>
             </li>
           ))}
         </ul>
