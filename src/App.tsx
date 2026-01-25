@@ -4,6 +4,7 @@ function App() {
   const [recipes, setRecipes] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [query, setQuery] = useState('chicken')
 
   useEffect(() => {
     fetch('https://www.themealdb.com/api/json/v1/1/search.php?s=chicken')
@@ -22,6 +23,13 @@ function App() {
   return (
     <div className="p-4 text-center">
       <h1 className="text-3xl font-bold mb-4">Plateful</h1>
+
+      <input
+        value={query}
+        onChange={e => setQuery(e.target.value)}
+        placeholder="Search meals..."
+        className="border p-2 rounded w-full mb-4"
+      />
 
       {error && <p className="text-red-500 mb-4">{error}</p>}
 
