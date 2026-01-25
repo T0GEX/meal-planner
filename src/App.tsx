@@ -2,12 +2,16 @@ import { useState, useEffect } from 'react'
 
 function App() {
   const [recipes, setRecipes] = useState<any[]>([])
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [query, setQuery] = useState('chicken')
+  const [searchTerm, setSearchTerm] = useState('chicken')
 
-  useEffect(() => {
-    fetch('https://www.themealdb.com/api/json/v1/1/search.php?s=chicken')
+  const fetchRecipes = (search: string) => {
+    setLoading(true)
+    setError(null)
+
+    fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${search}`)
       .then(res => res.json())
       .then(data => {
         setRecipes(data.meals || [])
@@ -18,18 +22,37 @@ function App() {
         setError('Failed to load recipes')
         setLoading(false)
       })
+  }
+
+  useEffect(() => {
+    fetchRecipes(query)
   }, [])
 
   return (
-    <div className="p-4 text-center">
+    <div className="p-4 max-w-xl mx-auto text-center">
       <h1 className="text-3xl font-bold mb-4">Plateful</h1>
 
-      <input
-        value={query}
-        onChange={e => setQuery(e.target.value)}
-        placeholder="Search meals..."
-        className="border p-2 rounded w-full mb-4"
-      />
+      <form
+        className="flex gap-2 mb-4"
+        onSubmit={e => {
+          e.preventDefault()
+          setQuery(searchTerm)
+          fetchRecipes(searchTerm)
+        }}
+      >
+        <input
+          value={searchTerm}
+          onChange={e => setSearchTerm(e.target.value)}
+          placeholder="Search meals..."
+          className="border p-2 rounded w-full mb-4"
+        />
+        <button
+          type="submit"
+          className="bg-blue-500 text-white px-4 rounded"
+        >
+          Search
+        </button>
+      </form>
 
       {error && <p className="text-red-500 mb-4">{error}</p>}
 
