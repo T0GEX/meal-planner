@@ -36,11 +36,15 @@ function App() {
         className="flex gap-2 mb-4"
         onSubmit={e => {
           e.preventDefault()
-          setQuery(searchTerm)
-          fetchRecipes(searchTerm)
+          const trimmed = searchTerm.trim()
+          if (!trimmed) return
+
+          setQuery(trimmed)
+          fetchRecipes(trimmed)
         }}
       >
         <input
+          autoFocus
           value={searchTerm}
           onChange={e => setSearchTerm(e.target.value)}
           placeholder="Search meals..."
@@ -48,17 +52,24 @@ function App() {
         />
         <button
           type="submit"
-          className="bg-blue-500 text-white px-4 rounded"
+          disabled={loading || !searchTerm.trim()}
+          className="bg-blue-500 text-white px-4 rounded disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          Search
+          {loading ? 'Searching...' : 'Search'}
         </button>
       </form>
 
       {error && <p className="text-red-500 mb-4">{error}</p>}
 
-      {loading ? (
-        <p>Loading recipes...</p>
-      ) : (
+      {loading && <p>Loading recipes...</p>}
+
+      {!loading && recipes.length === 0 && query.trim() && (
+        <p className="text-gray-500 mb-4">
+          No results found for "<span className="font-semibold">{query}</span>"
+        </p>
+      )}
+
+      {!loading && recipes.length > 0 && (
         <ul className="space-y-2">
           {recipes.map(meal => (
             <li
